@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">POS Toko Yasmin</string>
+    <string name="title_activity_main">POS Toko Yasmin</string>
+    <string name="package_name">com.tokoyasmin.pos</string>
+    <string name="custom_url_scheme">com.tokoyasmin.pos</string>
+</resources>

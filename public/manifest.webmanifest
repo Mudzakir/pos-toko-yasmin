@@ -1,0 +1,18 @@
+{
+  "name": "POS Toko Yasmin",
+  "short_name": "Toko Yasmin",
+  "description": "Aplikasi kasir Point of Sale modern, cepat, dan offline-first untuk Toko Yasmin.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#1B3260",
+  "icons": [
+    {
+      "src": "/logo-toko-yasmin.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

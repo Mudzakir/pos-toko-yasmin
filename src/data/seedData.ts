@@ -1,0 +1,166 @@
+import { Product, StoreSettings } from '../types/pos';
+
+export const DEFAULT_SETTINGS: StoreSettings = {
+  storeName: 'Toko Yasmin',
+  storeAddress: 'Jl. Sawangan Dukuh Jetis Desa Patemon Kec Gombong Kab Kebumen',
+  storePhone: '0819-1212-2005',
+  receiptFooter: 'Terima kasih telah berbelanja di Toko Yasmin! Barang yang sudah dibeli tidak dapat dikembalikan kecuali ada perjanjian.',
+  cashierName: 'Kasir 1',
+  taxEnabled: false,
+  taxRate: 11,
+  defaultDiscountType: 'nominal',
+  defaultDiscountValue: 0,
+  cashierAccounts: [
+    { id: 'kasir-1', name: 'Kasir 1', username: 'kasir1', password: '1234' },
+    { id: 'kasir-2', name: 'Kasir 2', username: 'kasir2', password: '1234' },
+  ],
+  adminUsername: 'admin',
+  adminPin: '1234',
+  googleSheetWebAppUrl: '',
+  autoSync: true,
+};
+
+const now = new Date().toISOString();
+
+const p = (
+  id: string,
+  name: string,
+  sku: string,
+  category: string,
+  price: number,
+  stock: number,
+  unit = 'pcs',
+  minStock = 5
+): Product => ({
+  id,
+  name,
+  sku,
+  barcode: '',
+  category,
+  price,
+  costPrice: 0,
+  stock,
+  minStock,
+  unit,
+  updatedAt: now,
+});
+
+export const INITIAL_PRODUCTS: Product[] = [
+  // === GAS ELPIJI ===
+  p('prd_dapur_1', 'Tabung Gas 12 Kg', 'DPR-001', 'Gas Elpiji', 250000, 2, 'tabung', 1),
+  p('prd_dapur_2', 'Tabung Gas 3kg', 'DPR-002', 'Gas Elpiji', 21000, 10, 'tabung', 3),
+
+  // === BAHAN BAKAR ===
+  p('prd_bbm_1', 'Bensin', 'BBM-001', 'Bahan Bakar', 12000, 98, 'liter', 10),
+
+  // === BAHAN POKOK ===
+  p('prd_bp_01', 'Beras 1kg', 'BPK-001', 'Bahan Pokok', 15000, 25, 'kg', 5),
+  p('prd_bp_02', 'Gula Merah', 'BPK-002', 'Bahan Pokok', 10000, 15, 'bks', 3),
+  p('prd_bp_14', 'Rose Brand Gula Pasir', 'BPK-014', 'Bahan Pokok', 18000, 15, 'kg', 4),
+  p('prd_bp_18', 'Telur', 'BPK-018', 'Bahan Pokok', 30000, 15, 'kg', 4),
+  p('prd_bp_19', 'Tepung Aci 1/2kg', 'BPK-019', 'Bahan Pokok', 10000, 12, 'bks', 3),
+  p('prd_bp_20', 'Tepung Beras 500gr', 'BPK-020', 'Bahan Pokok', 8000, 12, 'bks', 3),
+  p('prd_bp_21', 'Tepung Beras Rose Brand 500g', 'BPK-021', 'Bahan Pokok', 8000, 12, 'bks', 3),
+  p('prd_bp_22', 'Tepung Dahlia 1/2kg', 'BPK-022', 'Bahan Pokok', 8000, 12, 'bks', 3),
+  p('prd_bp_23', 'Tepung Sasa Kentucky', 'BPK-023', 'Bahan Pokok', 0, 12, 'bks', 3),
+  p('prd_bp_24', 'Tepung Sasa Original', 'BPK-024', 'Bahan Pokok', 0, 12, 'bks', 3),
+  p('prd_bp_25', 'Tepung Sasa Pisang Goreng', 'BPK-025', 'Bahan Pokok', 0, 12, 'bks', 3),
+  p('prd_bp_26', 'Tepung Tapioka Rosebrand 500gr', 'BPK-026', 'Bahan Pokok', 8000, 12, 'bks', 3),
+
+  // === BUMBU DAPUR ===
+  p('prd_bp_03', 'Kecap Bango Besar', 'BPK-003', 'Bumbu Dapur', 0, 10, 'btl', 3),
+  p('prd_bp_04', 'Kecap Sedap Kecil', 'BPK-004', 'Bumbu Dapur', 2000, 24, 'pcs', 5),
+  p('prd_bp_05', 'Krim Kelapa', 'BPK-005', 'Bumbu Dapur', 0, 15, 'pcs', 3),
+  p('prd_bp_07', 'Ladaku', 'BPK-007', 'Bumbu Dapur', 0, 24, 'pcs', 5),
+  p('prd_bp_08', 'Masako Ayam', 'BPK-008', 'Bumbu Dapur', 500, 48, 'pcs', 10),
+  p('prd_bp_09', 'Masako Sapi', 'BPK-009', 'Bumbu Dapur', 500, 48, 'pcs', 10),
+  p('prd_bp_10', 'Micin Sasa', 'BPK-010', 'Bumbu Dapur', 1000, 30, 'pcs', 6),
+  p('prd_bp_11', 'Racik Ayam Goreng', 'BPK-011', 'Bumbu Dapur', 2000, 24, 'pcs', 5),
+  p('prd_bp_12', 'Racik Sayur Asem', 'BPK-012', 'Bumbu Dapur', 2000, 24, 'pcs', 5),
+  p('prd_bp_13', 'Racik Sayur Sop', 'BPK-013', 'Bumbu Dapur', 2000, 24, 'pcs', 5),
+  p('prd_bp_15', 'Royco Sapi Besar', 'BPK-015', 'Bumbu Dapur', 0, 12, 'pcs', 3),
+  p('prd_bp_16', 'Royco Sapi Kecil', 'BPK-016', 'Bumbu Dapur', 500, 48, 'pcs', 10),
+  p('prd_bp_17', 'Santan Kelapa', 'BPK-017', 'Bumbu Dapur', 0, 15, 'pcs', 3),
+
+  // === SNACK ===
+  p('prd_bp_06', 'Krupuk', 'BPK-006', 'Snack', 5000, 20, 'bks', 5),
+
+  // === MIE INSTAN ===
+  p('prd_mie_1', 'Indomie Goreng', 'MIE-001', 'Mie Instan', 3500, 24, 'pcs', 6),
+  p('prd_mie_2', 'Indomie Soto', 'MIE-002', 'Mie Instan', 3500, 40, 'pcs', 8),
+  p('prd_mie_3', 'Indomie Soto Koya', 'MIE-003', 'Mie Instan', 3500, 40, 'pcs', 8),
+  p('prd_mie_4', 'Mie Sedap Ayam Bawang', 'MIE-004', 'Mie Instan', 3000, 24, 'pcs', 6),
+  p('prd_mie_5', 'Mie Sedap Baso', 'MIE-005', 'Mie Instan', 3000, 24, 'pcs', 6),
+  p('prd_mie_6', 'Mie Sedap Korean Spicy Soup', 'MIE-006', 'Mie Instan', 3000, 24, 'pcs', 6),
+  p('prd_mie_7', 'Mie Sedap Soto', 'MIE-007', 'Mie Instan', 3500, 24, 'pcs', 6),
+  p('prd_mie_8', 'Mie Sedap Spicy Laksa', 'MIE-008', 'Mie Instan', 3000, 24, 'pcs', 6),
+
+  // === MINUMAN ===
+  p('prd_mnm_01', 'ABC Kopi Susu', 'MNM-001', 'Minuman', 2000, 30, 'pcs', 6),
+  p('prd_mnm_02', 'Adem Sari Ching Ku', 'MNM-002', 'Minuman', 8000, 15, 'klg', 4),
+  p('prd_mnm_03', 'Aqua 1,5 Liter', 'MNM-003', 'Minuman', 6000, 18, 'btl', 5),
+  p('prd_mnm_04', 'Aqua 600ml', 'MNM-004', 'Minuman', 3500, 48, 'btl', 10),
+  p('prd_mnm_05', 'Aqua Gelas', 'MNM-005', 'Minuman', 1000, 48, 'pcs', 12),
+  p('prd_mnm_06', 'Good Day Mocacinno', 'MNM-006', 'Minuman', 2000, 30, 'pcs', 6),
+  p('prd_mnm_07', 'Kopi Kapal Api', 'MNM-007', 'Minuman', 2000, 30, 'pcs', 6),
+  p('prd_mnm_08', 'Le Minerale 600ml', 'MNM-008', 'Minuman', 3500, 36, 'btl', 8),
+  p('prd_mnm_09', 'Teh Pucuk Harum 350ml', 'MNM-009', 'Minuman', 4000, 36, 'btl', 8),
+  p('prd_mnm_10', 'Ultra Milk Coklat 250ml', 'MNM-010', 'Minuman', 7000, 24, 'kotak', 6),
+
+  // === SNACK ===
+  p('prd_snk_01', 'Better', 'SNK-001', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_02', 'Chiki Twist', 'SNK-002', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_03', 'Chitato Lite Rumput Laut', 'SNK-003', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_04', 'Chitato Sapi Panggang', 'SNK-004', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_05', 'Chocolatos', 'SNK-005', 'Snack', 500, 20, 'pcs', 5),
+  p('prd_snk_06', 'French Fries', 'SNK-006', 'Snack', 5000, 20, 'pcs', 5),
+  p('prd_snk_07', 'Gery Snack Bantal', 'SNK-007', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_08', 'Goodtime', 'SNK-008', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_09', 'Malkist Coklat', 'SNK-009', 'Snack', 0, 20, 'pcs', 5),
+  p('prd_snk_10', 'Mie Kremez', 'SNK-010', 'Snack', 0, 20, 'pcs', 5),
+  p('prd_snk_11', 'Momogi', 'SNK-011', 'Snack', 500, 20, 'pcs', 5),
+  p('prd_snk_12', 'Nissin Crispy Crackers', 'SNK-012', 'Snack', 10000, 5, 'pcs', 2),
+  p('prd_snk_13', 'Roma', 'SNK-013', 'Snack', 9500, 20, 'pcs', 5),
+  p('prd_snk_14', 'Sari Gandum', 'SNK-014', 'Snack', 2000, 20, 'pcs', 5),
+  p('prd_snk_15', 'Sukro Pilus', 'SNK-015', 'Snack', 0, 20, 'pcs', 5),
+  p('prd_snk_16', 'Taro', 'SNK-016', 'Snack', 0, 20, 'pcs', 5),
+  p('prd_snk_17', 'Yupi', 'SNK-017', 'Snack', 500, 100, 'pcs', 20),
+
+  // === ROKOK ===
+  p('prd_rkk_01', '76 Filter', 'RKK-001', 'Rokok', 17000, 10, 'bks', 3),
+  p('prd_rkk_02', 'Aroma Bold Isi 12', 'RKK-002', 'Rokok', 18500, 10, 'bks', 3),
+  p('prd_rkk_03', 'Azimo', 'RKK-003', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_04', 'Camel Ungu', 'RKK-004', 'Rokok', 26000, 10, 'bks', 3),
+  p('prd_rkk_05', 'Coklat Alami', 'RKK-005', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_06', 'Djarum 76 Apel', 'RKK-006', 'Rokok', 16000, 10, 'bks', 3),
+  p('prd_rkk_07', 'Djarum 76 Biasa', 'RKK-007', 'Rokok', 17000, 10, 'bks', 3),
+  p('prd_rkk_07_ecr', 'Djarum 76 Biasa (Eceran)', 'RKK-007-E', 'Rokok', 1500, 120, 'btg', 12),
+  p('prd_rkk_08', 'Djarum Coklat', 'RKK-008', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_09', 'Djarum Super Isi 12', 'RKK-009', 'Rokok', 25000, 10, 'bks', 3),
+  p('prd_rkk_10', 'Dji Sam Soe Kuning', 'RKK-010', 'Rokok', 21000, 10, 'bks', 3),
+  p('prd_rkk_11', 'Dji Sam Soe Premium Hitam', 'RKK-011', 'Rokok', 23000, 10, 'bks', 3),
+  p('prd_rkk_12', 'Dunhill Hitam', 'RKK-012', 'Rokok', 31500, 10, 'bks', 3),
+  p('prd_rkk_13', 'Gajah Baru Filter', 'RKK-013', 'Rokok', 19000, 10, 'bks', 3),
+  p('prd_rkk_14', 'Gajah Baru Kretek', 'RKK-014', 'Rokok', 14000, 10, 'bks', 3),
+  p('prd_rkk_15', 'Garu Kretek', 'RKK-015', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_16', 'Gudang Garam Filter', 'RKK-016', 'Rokok', 28000, 10, 'bks', 3),
+  p('prd_rkk_17', 'Gudang Garam Signature', 'RKK-017', 'Rokok', 28000, 10, 'bks', 3),
+  p('prd_rkk_18', 'Juara Markisa', 'RKK-018', 'Rokok', 15000, 10, 'bks', 3),
+  p('prd_rkk_19', 'Juara Pisang', 'RKK-019', 'Rokok', 15000, 10, 'bks', 3),
+  p('prd_rkk_20', 'Juara Jambu', 'RKK-020', 'Rokok', 15000, 10, 'bks', 3),
+  p('prd_rkk_21', 'Kluwih Kretek', 'RKK-021', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_22', 'Korek Api Gas', 'RKK-022', 'Rokok', 3000, 20, 'pcs', 5),
+  p('prd_rkk_23', 'Laba', 'RKK-023', 'Rokok', 12000, 10, 'bks', 3),
+  p('prd_rkk_24', 'Magnum Filter', 'RKK-024', 'Rokok', 27500, 10, 'bks', 3),
+  p('prd_rkk_25', 'Magnum Kretek', 'RKK-025', 'Rokok', 15000, 10, 'bks', 3),
+  p('prd_rkk_26', 'Marlboro Filter Black 20', 'RKK-026', 'Rokok', 32500, 10, 'bks', 3),
+  p('prd_rkk_27', 'Marlboro Filter Merah', 'RKK-027', 'Rokok', 0, 10, 'bks', 3),
+  p('prd_rkk_28', 'Raja Baru', 'RKK-028', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_29', 'Sampoerna Filter / Mild', 'RKK-029', 'Rokok', 37000, 10, 'bks', 3),
+  p('prd_rkk_30', 'Sampoerna Hijau', 'RKK-030', 'Rokok', 17000, 10, 'bks', 3),
+  p('prd_rkk_31', 'Surya Gudang Garam 16', 'RKK-031', 'Rokok', 38000, 10, 'bks', 3),
+  p('prd_rkk_32', 'Tenor', 'RKK-032', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_32_ecr', 'Tenor (Eceran)', 'RKK-032-E', 'Rokok', 1000, 120, 'btg', 12),
+  p('prd_rkk_33', 'Tenor Anggur', 'RKK-033', 'Rokok', 11000, 10, 'bks', 3),
+  p('prd_rkk_34', 'Tenor Teh Manis', 'RKK-034', 'Rokok', 11000, 10, 'bks', 3),
+];
